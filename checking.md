@@ -9,14 +9,22 @@
 
 Ключ и модель можно проверить и без shef.toolsai, запросом с сервера портала (для администратора):
 
+Пример для Bash и OpenAI-совместимого адреса с Bearer-авторизацией. Подставьте официальный базовый HTTPS-адрес из документации выбранного провайдера и ID модели. У DeepSeek базовый адрес — `https://api.deepseek.com`.
+
 ```bash
-curl -sS "АДРЕС/chat/completions" \
-  -H "Authorization: Bearer ВАШ_КЛЮЧ" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"ИМЯ_МОДЕЛИ","messages":[{"role":"user","content":"Ответь одним словом: привет"}]}'
+(
+  set +x
+  read -rsp 'Ключ провайдера: ' provider_key || exit 1
+  printf '\n' >&2
+  printf 'Authorization: Bearer %s\n' "$provider_key" |
+    curl --silent --show-error --fail-with-body --proto '=https' \
+      --header @- --header 'Content-Type: application/json' \
+      --data '{"model":"ИМЯ_МОДЕЛИ","messages":[{"role":"user","content":"Привет"}]}' \
+      'АДРЕС/chat/completions'
+)
 ```
 
-`АДРЕС`, `ИМЯ_МОДЕЛИ` и откуда взять ключ — на странице провайдера. Ответ с кодом 200 и текстом ответа — всё работает. Ключ в команде остаётся в истории оболочки: после проверки очистите её или передайте ключ через переменную окружения.
+Введите ключ при скрытом запросе. Заголовок передаётся curl через стандартный ввод, переменная исчезает при выходе из подоболочки. Успешный ответ содержит текст модели.
 
 ## Частые ошибки
 
