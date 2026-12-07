@@ -37,6 +37,7 @@
 
 - Обе модели поддерживают режим рассуждений. По умолчанию он включён.
 - В «Расходе и включении» виден блок «Баланс DeepSeek» с остатком на счёте.
+- В потоке `usage` приходит последним пакетом при `stream_options: {"include_usage": true}`. В нём есть `prompt_tokens`, `completion_tokens`, `prompt_cache_hit_tokens` и `prompt_cache_miss_tokens` (вход из кэша и без него), `completion_tokens_details.reasoning_tokens`. [Помощник](../assistant.md) читает только `prompt_tokens` и `completion_tokens`.
 
 ## 5. Если что-то не работает
 
@@ -44,4 +45,4 @@
 
 ---
 
-Имена моделей, режим рассуждений, контекст и поддержка изображений сверены 2026-12-01 по [каталогу DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/). Последняя проверка запросами из модуля — 2026-11-11.
+Имена моделей, режим рассуждений, контекст и поддержка изображений сверены 2026-12-01 по [каталогу DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/). Поля `usage` и параметр `include_usage` сверены 2026-12-07 по [описанию запроса](https://api-docs.deepseek.com/api/create-chat-completion). Последняя проверка запросами из модуля — 2026-11-11.
